@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brass Study — Escape Room · 4 locks · 14 hotspots · 7 items · 5 clues</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="hud" hidden>
+    <div class="hud-group">
+      <span class="game-name">THE BRASS STUDY</span>
+      <span class="hud-chip" id="timer">⏱ 0:00</span>
+      <span class="hud-chip" id="locksHud">🔓 0/4 locks</span>
+      <span class="hud-chip" id="cluesHud">🔎 0/5 clues</span>
+    </div>
+    <div class="hud-group">
+      <button type="button" class="hud-btn" id="btnHint">💡 Hint (H)</button>
+      <button type="button" class="hud-btn" id="btnJournal">📓 Journal (J)</button>
+      <button type="button" class="hud-btn" id="btnMute">🔊 Sound on</button>
+      <button type="button" class="hud-btn" id="btnRestart">↻ Restart (R)</button>
+      <button type="button" class="hud-btn" id="btnTitle">Title</button>
+    </div>
+  </div>
+
+  <div id="stageWrap">
+    <div id="room" aria-label="The Brass Study: one lamplit room with a locked door"></div>
+    <div id="titleScreen">
+      <div class="title-card">
+        <h1>THE BRASS STUDY</h1>
+        <p class="title-sub">An escape room in one lamplit frame</p>
+        <p id="titleCounts">4 LOCKS · 14 HOTSPOTS · 7 ITEMS · 5 CLUES</p>
+        <p class="title-story">You wake locked in a Victorian study: deep green walls, brass, dark wood — and a door that wants four digits. Four locks chain together, each feeding the next. The code is never guessed: it is assembled from a stopped clock, a painting’s corner, red book spines, a torn letter and a music box that hums its own clue.</p>
+        <div id="diffRow" aria-label="Difficulty"></div>
+        <div class="title-btns">
+          <button type="button" class="big-btn" id="btnStart">ENTER THE STUDY</button>
+          <button type="button" class="ghost-btn" id="btnHow">How to escape</button>
+        </div>
+        <p id="bestLine">Best escapes —</p>
+        <p class="title-keys">Tap hotspots · select an item, then tap where to use it · Esc closes · H hint · J journal · R restart · M mute</p>
+      </div>
+    </div>
+  </div>
+
+  <p id="message" role="status" aria-live="polite">The Brass Study awaits.</p>
+  <div id="inventory" aria-label="Inventory"></div>
+</div>
+<div id="overlay" hidden></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
