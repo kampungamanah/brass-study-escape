@@ -70,8 +70,10 @@ function onItem(id) {
   if (id === 'tornLetter') {
     const fine = state.selected === 'magnifier';
     state.selected = null;
+    findClue(state, 'letter'); // reading the letter registers its clue (idempotent)
     letterPanel(state, fine);
     renderInventory();
+    updateHud();
     return;
   }
   state.selected = state.selected === id ? null : id;
@@ -165,7 +167,9 @@ const keypadHandlers = {
       refreshKeypad(state, '4-1-9-6. The bolt throws back with a brass clunk. LOCK 4 UNLOCKED — now the handle.');
       say('LOCK 4 UNLOCKED. The door only needs its handle turned.');
       render();
-      setTimeout(() => { if (panelOpen()) closePanel(); }, 900);
+      // Auto-close only while the keypad panel itself is still up: if the player
+      // already closed it and turned the handle, the win panel must not be killed.
+      setTimeout(() => { if (!state.won && els.overlay.querySelector('[data-kp-screen]')) closePanel(); }, 900);
       return;
     }
     state.keypadEntry = '';
